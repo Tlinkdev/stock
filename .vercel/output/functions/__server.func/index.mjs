@@ -40,9 +40,9 @@ const findRouteRules = /* @__PURE__ */ (() => {
     return r;
   };
 })();
-const _lazy_m6akxS = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
+const _lazy_qZaRiM = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
 const findRoute = /* @__PURE__ */ (() => {
-  const data = { route: "/**", handler: _lazy_m6akxS };
+  const data = { route: "/**", handler: _lazy_qZaRiM };
   return ((_m, p) => {
     return { data, params: { "_": p.slice(1) } };
   });

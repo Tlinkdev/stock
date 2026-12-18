@@ -1,0 +1,1 @@
+import{j as e,L as t}from"./index-w_SNycdC.js";function n(){return e.jsx("div",{className:"flex min-h-[50vh] items-center justify-center",children:e.jsxs("div",{className:"text-center",children:[e.jsx(t,{className:"h-8 w-8 animate-spin text-muted-foreground mx-auto"}),e.jsx("p",{className:"mt-3 text-sm text-muted-foreground",children:"Chargement…"})]})})}export{n as component};

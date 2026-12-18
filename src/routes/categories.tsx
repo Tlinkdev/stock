@@ -10,7 +10,7 @@ export const Route = createFileRoute("/categories")({
   head: () => ({
     meta: [
       { title: "Catégories de stock — T-Link Stock Manager" },
-      { name: "description", content: "Produits regroupés par stock SEWAN, Classique et Reconditionné." },
+      { name: "description", content: "Produits regroupés en quatre catégories : SEWAN, Classique, SEWAN reconditionné et Classique reconditionné." },
     ],
   }),
   component: CategoriesPage,
@@ -20,7 +20,8 @@ export const Route = createFileRoute("/categories")({
 const accents: Record<Category, { bar: string; chip: string }> = {
   SEWAN: { bar: "bg-[color:var(--brand-blue)]", chip: "text-[color:var(--brand-blue)]" },
   Classique: { bar: "bg-[color:var(--brand-green)]", chip: "text-[color:var(--brand-green)]" },
-  Reconditionné: { bar: "bg-muted-foreground/60", chip: "text-muted-foreground" },
+  "SEWAN reconditionné": { bar: "bg-[color:var(--brand-blue)]/70", chip: "text-[color:var(--brand-blue)]" },
+  "Classique reconditionné": { bar: "bg-[color:var(--brand-green)]/70", chip: "text-[color:var(--brand-green)]" },
 };
 
 function CategoriesPage() {
@@ -98,7 +99,7 @@ function CategoriesPage() {
         <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Inventaire</p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight">Catégories de stock</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Les produits sont répartis en trois sections de stock.
+          Les produits sont répartis en quatre sections de stock.
         </p>
       </header>
 

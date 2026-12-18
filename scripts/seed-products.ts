@@ -278,7 +278,7 @@ const otherProducts = [
     quantity: 4,
     serial_number: "SXT-LTE6-107",
     brand: "Mikrotik",
-    category: "Reconditionné",
+    category: "SEWAN reconditionné",
     description: "Routeur 4G extérieur avec antenne intégrée.",
   },
   {
@@ -305,7 +305,7 @@ const otherProducts = [
     quantity: 7,
     serial_number: "WAP-4G-110",
     brand: "Mikrotik",
-    category: "Reconditionné",
+    category: "SEWAN reconditionné",
     description: "Point d'accès extérieur 4G avec antennes directionnelles.",
   },
   // ── Grandstream (8) ──
@@ -424,7 +424,7 @@ const otherProducts = [
     quantity: 4,
     serial_number: "FN-V67-305",
     brand: "Fanvil",
-    category: "Reconditionné",
+    category: "Classique reconditionné",
     description: "Poste IP vidéo avec caméra HD et écran tactile 7 pouces.",
   },
   {

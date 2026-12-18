@@ -64,7 +64,7 @@ function Dashboard() {
 
   const categoryData = CATEGORIES.map((c) => ({ name: c, value: stats.byCategory[c] }));
   const typeData = PRODUCT_TYPES.map((t) => ({ name: t, count: stats.byType[t] }));
-  const pieColors = ["#0070C0", "#00B050", "#9CA3AF"];
+  const pieColors = ["#0070C0", "#00B050", "#60A5FA", "#86CFA0"];
 
   return (
     <div className="space-y-8">
@@ -73,7 +73,7 @@ function Dashboard() {
           <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Vue d'ensemble</p>
           <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight">Tableau de bord</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Inventaire en direct des stocks SEWAN, Classique et Reconditionné.
+            Inventaire en direct des stocks SEWAN, Classique et de leurs versions reconditionnées.
           </p>
         </div>
         <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">

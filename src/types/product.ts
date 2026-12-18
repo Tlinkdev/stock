@@ -8,7 +8,12 @@ export const PRODUCT_TYPES = [
 
 export type ProductType = (typeof PRODUCT_TYPES)[number];
 
-export const CATEGORIES = ["SEWAN", "Classique", "Reconditionné"] as const;
+export const CATEGORIES = [
+  "SEWAN",
+  "Classique",
+  "SEWAN reconditionné",
+  "Classique reconditionné",
+] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export interface DistributionInfo {

@@ -59,7 +59,7 @@ const products = [
     quantity: 3,
     serial_number: "SXT-LTE6-022",
     brand: "Mikrotik",
-    category: "Reconditionné",
+    category: "SEWAN reconditionné",
     description: "Routeur 4G extérieur avec antenne intégrée — reconditionné.",
   },
   {
@@ -104,7 +104,7 @@ const products = [
     quantity: 0,
     serial_number: "LTAP-MINI-003",
     brand: "Mikrotik",
-    category: "Reconditionné",
+    category: "SEWAN reconditionné",
     description: "Routeur 4G compact pour véhicules — actuellement en rupture.",
   },
   {
