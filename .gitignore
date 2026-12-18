@@ -14,8 +14,9 @@ dist-ssr
 .vinxi
 .tanstack/**
 .nitro
-# .env # Removed by Orchids to allow .env files
-# .env.*.local # Removed by Orchids to allow .env files
+.env
+.env.local
+.env.*.local
 *.local
 
 # Wrangler / Cloudflare
