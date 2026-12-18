@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 import { ProductForm } from "@/components/products/ProductForm";
+import { PageLoading } from "@/components/layout/PageLoading";
 
 export const Route = createFileRoute("/products/new")({
   head: () => ({
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/products/new")({
     ],
   }),
   component: NewProductPage,
+  pendingComponent: PageLoading,
 });
 
 function NewProductPage() {

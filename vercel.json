@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "NODE_ENV=production npm run build",
+  "installCommand": "npm install --legacy-peer-deps"
+}

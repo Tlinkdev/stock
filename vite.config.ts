@@ -12,4 +12,7 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Enable Nitro with Vercel preset for production deployment.
+  // Without this the Lovable config skips Nitro outside sandbox (no server bundle).
+  nitro: { preset: "vercel" },
 });

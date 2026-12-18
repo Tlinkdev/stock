@@ -2,13 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
   Package,
-  Boxes,
   PhoneCall,
   Radio,
   Router,
   Wifi,
   Network,
-  AlertTriangle,
   Layers,
   PlusCircle,
 } from "lucide-react";
@@ -27,7 +25,6 @@ import {
 import { useProducts } from "@/store/productStore";
 import { CATEGORIES, PRODUCT_TYPES } from "@/types/product";
 import { StatCard } from "@/components/dashboard/StatCard";
-import { StatusBadge } from "@/components/products/StatusBadge";
 import { CategoryBadge } from "@/components/products/CategoryBadge";
 import { Button } from "@/components/ui/button";
 
@@ -53,18 +50,16 @@ function Dashboard() {
   const products = useProducts();
 
   const stats = useMemo(() => {
-    const totalQty = products.reduce((s, p) => s + p.quantity, 0);
     const byCategory = Object.fromEntries(
       CATEGORIES.map((c) => [c, products.filter((p) => p.category === c).length])
     ) as Record<(typeof CATEGORIES)[number], number>;
     const byType = Object.fromEntries(
       PRODUCT_TYPES.map((t) => [t, products.filter((p) => p.productType === t).length])
     ) as Record<(typeof PRODUCT_TYPES)[number], number>;
-    const low = products.filter((p) => p.status !== "Available");
     const recent = [...products]
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       .slice(0, 5);
-    return { totalQty, byCategory, byType, low, recent };
+    return { byCategory, byType, recent };
   }, [products]);
 
   const categoryData = CATEGORIES.map((c) => ({ name: c, value: stats.byCategory[c] }));
@@ -92,19 +87,7 @@ function Dashboard() {
       {/* Top stats */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Total produits" value={products.length} icon={Package} accent="blue" />
-        <StatCard label="Quantité totale en stock" value={stats.totalQty} icon={Boxes} accent="green" />
-        <StatCard
-          label="Alertes stock faible"
-          value={products.filter((p) => p.status === "Low stock").length}
-          icon={AlertTriangle}
-          accent="amber"
-        />
-        <StatCard
-          label="Rupture de stock"
-          value={products.filter((p) => p.status === "Out of stock").length}
-          icon={AlertTriangle}
-          accent="muted"
-        />
+        <StatCard label="Total marques" value={new Set(products.map(p => p.brand)).size} icon={Layers} accent="green" />
       </section>
 
       {/* By category */}
@@ -199,40 +182,8 @@ function Dashboard() {
         </ChartCard>
       </section>
 
-      {/* Low stock + Recent */}
-      <section className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card shadow-sm">
-          <div className="flex items-center justify-between border-b border-border px-5 py-3">
-            <h3 className="text-sm font-semibold">Alertes stock faible</h3>
-            <Link to="/products" className="text-xs font-medium text-secondary hover:underline">
-              Voir tout
-            </Link>
-          </div>
-          <ul className="divide-y divide-border">
-            {stats.low.length === 0 && (
-              <li className="px-5 py-6 text-sm text-muted-foreground">Tous les produits sont bien approvisionnés.</li>
-            )}
-            {stats.low.slice(0, 6).map((p) => (
-              <li key={p.id} className="flex items-center justify-between gap-3 px-5 py-3">
-                <div className="min-w-0">
-                  <Link
-                    to="/products/$id"
-                    params={{ id: p.id }}
-                    className="font-medium text-foreground hover:text-secondary truncate block"
-                  >
-                    {p.name}
-                  </Link>
-                  <p className="text-xs text-muted-foreground">{p.productType} · {p.brand}</p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold tabular-nums">{p.quantity}</span>
-                  <StatusBadge status={p.status} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
+      {/* Recent products */}
+      <section>
         <div className="rounded-xl border border-border bg-card shadow-sm">
           <div className="flex items-center justify-between border-b border-border px-5 py-3">
             <h3 className="text-sm font-semibold">Récemment ajoutés</h3>

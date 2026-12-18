@@ -9,18 +9,39 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SimCardsRouteImport } from './routes/sim-cards'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ProductsRouteImport } from './routes/products'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as LoadingRouteImport } from './routes/loading'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as EmergencyPacksRouteImport } from './routes/emergency-packs'
 import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as BrandsRouteImport } from './routes/brands'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as R404RouteImport } from './routes/404'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsNewRouteImport } from './routes/products.new'
 import { Route as ProductsIdRouteImport } from './routes/products.$id'
+import { Route as BrandsBrandRouteImport } from './routes/brands.$brand'
+import { Route as ProductsIdIndexRouteImport } from './routes/products.$id.index'
 import { Route as ProductsIdEditRouteImport } from './routes/products.$id.edit'
 
+const SimCardsRoute = SimCardsRouteImport.update({
+  id: '/sim-cards',
+  path: '/sim-cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsRoute = ProductsRouteImport.update({
@@ -28,9 +49,44 @@ const ProductsRoute = ProductsRouteImport.update({
   path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoadingRoute = LoadingRouteImport.update({
+  id: '/loading',
+  path: '/loading',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmergencyPacksRoute = EmergencyPacksRouteImport.update({
+  id: '/emergency-packs',
+  path: '/emergency-packs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoriesRoute = CategoriesRouteImport.update({
   id: '/categories',
   path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandsRoute = BrandsRouteImport.update({
+  id: '/brands',
+  path: '/brands',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const R404Route = R404RouteImport.update({
+  id: '/404',
+  path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +109,16 @@ const ProductsIdRoute = ProductsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ProductsRoute,
 } as any)
+const BrandsBrandRoute = BrandsBrandRouteImport.update({
+  id: '/$brand',
+  path: '/$brand',
+  getParentRoute: () => BrandsRoute,
+} as any)
+const ProductsIdIndexRoute = ProductsIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProductsIdRoute,
+} as any)
 const ProductsIdEditRoute = ProductsIdEditRouteImport.update({
   id: '/edit',
   path: '/edit',
@@ -61,80 +127,167 @@ const ProductsIdEditRoute = ProductsIdEditRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/404': typeof R404Route
+  '/account': typeof AccountRoute
+  '/brands': typeof BrandsRouteWithChildren
   '/categories': typeof CategoriesRoute
+  '/emergency-packs': typeof EmergencyPacksRoute
+  '/history': typeof HistoryRoute
+  '/loading': typeof LoadingRoute
+  '/login': typeof LoginRoute
   '/products': typeof ProductsRouteWithChildren
+  '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
+  '/sim-cards': typeof SimCardsRoute
+  '/brands/$brand': typeof BrandsBrandRoute
   '/products/$id': typeof ProductsIdRouteWithChildren
   '/products/new': typeof ProductsNewRoute
   '/products/': typeof ProductsIndexRoute
   '/products/$id/edit': typeof ProductsIdEditRoute
+  '/products/$id/': typeof ProductsIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/404': typeof R404Route
+  '/account': typeof AccountRoute
+  '/brands': typeof BrandsRouteWithChildren
   '/categories': typeof CategoriesRoute
+  '/emergency-packs': typeof EmergencyPacksRoute
+  '/history': typeof HistoryRoute
+  '/loading': typeof LoadingRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
-  '/products/$id': typeof ProductsIdRouteWithChildren
+  '/sim-cards': typeof SimCardsRoute
+  '/brands/$brand': typeof BrandsBrandRoute
   '/products/new': typeof ProductsNewRoute
   '/products': typeof ProductsIndexRoute
   '/products/$id/edit': typeof ProductsIdEditRoute
+  '/products/$id': typeof ProductsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/404': typeof R404Route
+  '/account': typeof AccountRoute
+  '/brands': typeof BrandsRouteWithChildren
   '/categories': typeof CategoriesRoute
+  '/emergency-packs': typeof EmergencyPacksRoute
+  '/history': typeof HistoryRoute
+  '/loading': typeof LoadingRoute
+  '/login': typeof LoginRoute
   '/products': typeof ProductsRouteWithChildren
+  '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
+  '/sim-cards': typeof SimCardsRoute
+  '/brands/$brand': typeof BrandsBrandRoute
   '/products/$id': typeof ProductsIdRouteWithChildren
   '/products/new': typeof ProductsNewRoute
   '/products/': typeof ProductsIndexRoute
   '/products/$id/edit': typeof ProductsIdEditRoute
+  '/products/$id/': typeof ProductsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/404'
+    | '/account'
+    | '/brands'
     | '/categories'
+    | '/emergency-packs'
+    | '/history'
+    | '/loading'
+    | '/login'
     | '/products'
+    | '/register'
     | '/settings'
+    | '/sim-cards'
+    | '/brands/$brand'
     | '/products/$id'
     | '/products/new'
     | '/products/'
     | '/products/$id/edit'
+    | '/products/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/404'
+    | '/account'
+    | '/brands'
     | '/categories'
+    | '/emergency-packs'
+    | '/history'
+    | '/loading'
+    | '/login'
+    | '/register'
     | '/settings'
-    | '/products/$id'
+    | '/sim-cards'
+    | '/brands/$brand'
     | '/products/new'
     | '/products'
     | '/products/$id/edit'
+    | '/products/$id'
   id:
     | '__root__'
     | '/'
+    | '/404'
+    | '/account'
+    | '/brands'
     | '/categories'
+    | '/emergency-packs'
+    | '/history'
+    | '/loading'
+    | '/login'
     | '/products'
+    | '/register'
     | '/settings'
+    | '/sim-cards'
+    | '/brands/$brand'
     | '/products/$id'
     | '/products/new'
     | '/products/'
     | '/products/$id/edit'
+    | '/products/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R404Route: typeof R404Route
+  AccountRoute: typeof AccountRoute
+  BrandsRoute: typeof BrandsRouteWithChildren
   CategoriesRoute: typeof CategoriesRoute
+  EmergencyPacksRoute: typeof EmergencyPacksRoute
+  HistoryRoute: typeof HistoryRoute
+  LoadingRoute: typeof LoadingRoute
+  LoginRoute: typeof LoginRoute
   ProductsRoute: typeof ProductsRouteWithChildren
+  RegisterRoute: typeof RegisterRoute
   SettingsRoute: typeof SettingsRoute
+  SimCardsRoute: typeof SimCardsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sim-cards': {
+      id: '/sim-cards'
+      path: '/sim-cards'
+      fullPath: '/sim-cards'
+      preLoaderRoute: typeof SimCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products': {
@@ -144,11 +297,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loading': {
+      id: '/loading'
+      path: '/loading'
+      fullPath: '/loading'
+      preLoaderRoute: typeof LoadingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emergency-packs': {
+      id: '/emergency-packs'
+      path: '/emergency-packs'
+      fullPath: '/emergency-packs'
+      preLoaderRoute: typeof EmergencyPacksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categories': {
       id: '/categories'
       path: '/categories'
       fullPath: '/categories'
       preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brands': {
+      id: '/brands'
+      path: '/brands'
+      fullPath: '/brands'
+      preLoaderRoute: typeof BrandsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/404': {
+      id: '/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -179,6 +381,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsIdRouteImport
       parentRoute: typeof ProductsRoute
     }
+    '/brands/$brand': {
+      id: '/brands/$brand'
+      path: '/$brand'
+      fullPath: '/brands/$brand'
+      preLoaderRoute: typeof BrandsBrandRouteImport
+      parentRoute: typeof BrandsRoute
+    }
+    '/products/$id/': {
+      id: '/products/$id/'
+      path: '/'
+      fullPath: '/products/$id/'
+      preLoaderRoute: typeof ProductsIdIndexRouteImport
+      parentRoute: typeof ProductsIdRoute
+    }
     '/products/$id/edit': {
       id: '/products/$id/edit'
       path: '/edit'
@@ -189,12 +405,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface BrandsRouteChildren {
+  BrandsBrandRoute: typeof BrandsBrandRoute
+}
+
+const BrandsRouteChildren: BrandsRouteChildren = {
+  BrandsBrandRoute: BrandsBrandRoute,
+}
+
+const BrandsRouteWithChildren =
+  BrandsRoute._addFileChildren(BrandsRouteChildren)
+
 interface ProductsIdRouteChildren {
   ProductsIdEditRoute: typeof ProductsIdEditRoute
+  ProductsIdIndexRoute: typeof ProductsIdIndexRoute
 }
 
 const ProductsIdRouteChildren: ProductsIdRouteChildren = {
   ProductsIdEditRoute: ProductsIdEditRoute,
+  ProductsIdIndexRoute: ProductsIdIndexRoute,
 }
 
 const ProductsIdRouteWithChildren = ProductsIdRoute._addFileChildren(
@@ -219,9 +448,18 @@ const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R404Route: R404Route,
+  AccountRoute: AccountRoute,
+  BrandsRoute: BrandsRouteWithChildren,
   CategoriesRoute: CategoriesRoute,
+  EmergencyPacksRoute: EmergencyPacksRoute,
+  HistoryRoute: HistoryRoute,
+  LoadingRoute: LoadingRoute,
+  LoginRoute: LoginRoute,
   ProductsRoute: ProductsRouteWithChildren,
+  RegisterRoute: RegisterRoute,
   SettingsRoute: SettingsRoute,
+  SimCardsRoute: SimCardsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

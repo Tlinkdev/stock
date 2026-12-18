@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
-import { useProducts } from "@/store/productStore";
+import { useProducts, useProductsLoaded } from "@/store/productStore";
 import { ProductForm } from "@/components/products/ProductForm";
 import { Button } from "@/components/ui/button";
+import { PageLoading } from "@/components/layout/PageLoading";
 
 export const Route = createFileRoute("/products/$id/edit")({
   head: () => ({
@@ -12,11 +13,16 @@ export const Route = createFileRoute("/products/$id/edit")({
     ],
   }),
   component: EditProductPage,
+  pendingComponent: PageLoading,
 });
 
 function EditProductPage() {
   const { id } = useParams({ from: "/products/$id/edit" });
+  const productsLoaded = useProductsLoaded();
   const products = useProducts();
+
+  if (!productsLoaded) return <PageLoading />;
+
   const product = products.find((p) => p.id === id);
 
   if (!product) {

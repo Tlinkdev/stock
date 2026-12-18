@@ -1,0 +1,11 @@
+{
+  "projectId": "8cea6fcb-8a2e-4534-b3ea-a5c4b6c2164e",
+  "createdAt": 1780989182306,
+  "version": "1.0",
+  "startupCommands": [
+    "bun install; bun dev"
+  ],
+  "templateId": "nextjs",
+  "vercelProjectId": "prj_aDbtP3ABRCr0dYpjvX65TYA21cOg",
+  "deployedWithUserToken": false
+}

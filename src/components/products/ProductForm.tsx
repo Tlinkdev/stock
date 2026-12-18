@@ -19,10 +19,6 @@ import {
 const schema = z.object({
   name: z.string().trim().min(1, "Le nom du produit est obligatoire").max(120),
   productType: z.enum(PRODUCT_TYPES, { message: "Le type de produit est obligatoire" }),
-  quantity: z
-    .number({ message: "La quantité est obligatoire" })
-    .int("Doit être un nombre entier")
-    .min(0, "La quantité ne peut pas être négative"),
   serialNumber: z.string().trim().min(1, "Le numéro de série est obligatoire").max(80),
   brand: z.string().trim().min(1, "La marque est obligatoire").max(80),
   category: z.enum(CATEGORIES, { message: "La catégorie de stock est obligatoire" }),
@@ -37,21 +33,18 @@ export function ProductForm({ product }: { product?: Product }) {
 
   const [name, setName] = useState(product?.name ?? "");
   const [productType, setProductType] = useState<string>(product?.productType ?? "");
-  const [quantity, setQuantity] = useState<string>(
-    product ? String(product.quantity) : ""
-  );
   const [serialNumber, setSerialNumber] = useState(product?.serialNumber ?? "");
   const [brand, setBrand] = useState(product?.brand ?? "");
   const [category, setCategory] = useState<string>(product?.category ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
   const [errors, setErrors] = useState<Errors>({});
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const parsed = schema.safeParse({
       name,
       productType,
-      quantity: quantity === "" ? NaN : Number(quantity),
       serialNumber,
       brand,
       category,
@@ -70,14 +63,24 @@ export function ProductForm({ product }: { product?: Product }) {
     }
 
     setErrors({});
-    if (isEdit && product) {
-      updateProduct(product.id, parsed.data as ProductInput);
-      toast.success("Produit mis à jour");
-      navigate({ to: "/products/$id", params: { id: product.id } });
-    } else {
-      const created = addProduct(parsed.data as ProductInput);
-      toast.success("Produit ajouté");
-      navigate({ to: "/products/$id", params: { id: created.id } });
+    setSubmitting(true);
+    try {
+      const payload = parsed.data as ProductInput;
+      if (isEdit && product) {
+        await updateProduct(product.id, payload);
+        toast.success("Produit mis à jour");
+        navigate({ to: "/products/$id", params: { id: product.id } });
+      } else {
+        const created = await addProduct(payload);
+        toast.success("Produit ajouté");
+        navigate({ to: "/products/$id", params: { id: created.id } });
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Erreur inconnue";
+      toast.error(`Erreur : ${msg}`);
+      console.error("Erreur détaillée:", err);
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -99,16 +102,6 @@ export function ProductForm({ product }: { product?: Product }) {
               ))}
             </SelectContent>
           </Select>
-        </Field>
-
-        <Field label="Quantité" error={errors.quantity} required>
-          <Input
-            type="number"
-            min={0}
-            value={quantity}
-            onChange={(e) => setQuantity(e.target.value)}
-            placeholder="0"
-          />
         </Field>
 
         <Field label="Numéro de série" error={errors.serialNumber} required>
@@ -152,7 +145,7 @@ export function ProductForm({ product }: { product?: Product }) {
             Annuler
           </Link>
         </Button>
-        <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90">
+        <Button type="submit" disabled={submitting} className="bg-primary text-primary-foreground hover:bg-primary/90">
           {isEdit ? "Enregistrer les modifications" : "Enregistrer le produit"}
         </Button>
       </div>

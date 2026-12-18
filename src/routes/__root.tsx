@@ -1,46 +1,33 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
+  useNavigate,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TopNav } from "@/components/layout/TopNav";
+import { NotFoundPage } from "@/components/layout/NotFoundPage";
+import { useSession } from "@/store/authStore";
+import { Loader2 } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
-  return (
-    <div className="flex min-h-[60vh] items-center justify-center px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go to Dashboard
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
+  return <NotFoundPage />;
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
+  console.error("ROOT ERROR:", error);
   const router = useRouter();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    // Log to server too for debugging
+    fetch("/__error_log?msg=" + encodeURIComponent(error.message)).catch(() => {});
   }, [error]);
 
   return (
@@ -111,12 +98,43 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { user, loading } = useSession();
+  const router = useRouter();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (loading) return;
+    const path = router.state.location.pathname;
+    if (!user && path !== "/login" && path !== "/register") {
+      navigate({ to: "/login" });
+    }
+  }, [loading, user]);
+
+  if (loading) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <div className="flex min-h-screen items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        </div>
+        <Toaster richColors position="top-right" />
+      </QueryClientProvider>
+    );
+  }
+
+  const path = router.state.location.pathname;
+  const isAuthPage = path === "/login" || path === "/register";
 
   return (
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen bg-background text-foreground">
-        <TopNav />
-        <main className="mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8">
+        {!isAuthPage && user && <TopNav />}
+        <main
+          className={
+            !isAuthPage && user
+              ? "mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8"
+              : ""
+          }
+        >
           <Outlet />
         </main>
       </div>

@@ -11,18 +11,31 @@ export type ProductType = (typeof PRODUCT_TYPES)[number];
 export const CATEGORIES = ["SEWAN", "Classique", "Reconditionné"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-export type Status = "Available" | "Low stock" | "Out of stock";
+export interface DistributionInfo {
+  commercialName: string;
+  commercialEmail: string;
+  distributedAt: string;
+  packId: string;
+}
+
+export interface PackAssignment {
+  packId: string;
+  salespersonName: string;
+  salespersonEmail: string;
+  assignedAt: string;
+}
 
 export interface Product {
   id: string;
   name: string;
   productType: ProductType;
-  quantity: number;
   serialNumber: string;
   brand: string;
   category: Category;
-  status: Status;
   description?: string;
+  archived: boolean;
+  distributionInfo?: DistributionInfo;
+  packAssignment?: PackAssignment;
   createdAt: string;
   updatedAt: string;
 }

@@ -14,11 +14,13 @@ export function DeleteConfirmDialog({
   onOpenChange,
   productName,
   onConfirm,
+  loading,
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   productName?: string;
   onConfirm: () => void;
+  loading?: boolean;
 }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
@@ -38,12 +40,13 @@ export function DeleteConfirmDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Annuler</AlertDialogCancel>
+          <AlertDialogCancel disabled={loading}>Annuler</AlertDialogCancel>
           <AlertDialogAction
             onClick={onConfirm}
+            disabled={loading}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
-            Supprimer
+            {loading ? "Suppression…" : "Supprimer"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

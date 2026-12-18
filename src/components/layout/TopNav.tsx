@@ -1,19 +1,42 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import { LayoutDashboard, Package, PlusCircle, Layers, Settings, UserCircle2, Menu, X } from "lucide-react";
+import { LayoutDashboard, Package, Layers, Settings, Menu, X, CreditCard, Backpack, Tags, User, History, LogOut } from "lucide-react";
 import { Brand } from "./Brand";
 import { cn } from "@/lib/utils";
+import { useSession, logout } from "@/store/authStore";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const links = [
   { to: "/", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
   { to: "/products", label: "Produits", icon: Package, exact: false },
-  { to: "/products/new", label: "Ajouter un produit", icon: PlusCircle, exact: true },
   { to: "/categories", label: "Catégories de stock", icon: Layers, exact: true },
+  { to: "/brands", label: "Marques", icon: Tags, exact: true },
+  { to: "/sim-cards", label: "Cartes SIM", icon: CreditCard, exact: true },
+  { to: "/emergency-packs", label: "Packs de Secours", icon: Backpack, exact: true },
   { to: "/settings", label: "Paramètres", icon: Settings, exact: true },
 ] as const;
 
 export function TopNav() {
   const [open, setOpen] = useState(false);
+  const { user } = useSession();
+  const router = useRouter();
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await logout();
+      router.navigate({ to: "/login" });
+    } catch {
+      setLoggingOut(false);
+    }
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
@@ -37,13 +60,43 @@ export function TopNav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label="Compte"
-            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground/70 transition-colors hover:text-foreground hover:border-secondary/50"
-          >
-            <UserCircle2 className="h-5 w-5" />
-          </button>
+          {user && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  aria-label="Menu utilisateur"
+                  className="h-9 w-9 rounded-full brand-gradient text-white text-sm font-bold shadow-sm hover:opacity-90 transition-opacity"
+                >
+                  {user.email?.charAt(0).toUpperCase() ?? "?"}
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem asChild>
+                  <Link to="/account" className="flex items-center gap-2 cursor-pointer">
+                    <User className="h-4 w-4" />
+                    Mon profil
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/settings" className="flex items-center gap-2 cursor-pointer">
+                    <Settings className="h-4 w-4" />
+                    Paramètres
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/history" className="flex items-center gap-2 cursor-pointer">
+                    <History className="h-4 w-4" />
+                    Historique
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout} disabled={loggingOut} className="cursor-pointer">
+                  <LogOut className="h-4 w-4 mr-2 text-destructive" />
+                  Déconnecter
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
