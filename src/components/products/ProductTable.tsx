@@ -4,12 +4,16 @@ import { toast } from "sonner";
 import { Archive, ArchiveRestore, Eye, Pencil, Trash2, Search, ArrowUpDown, X } from "lucide-react";
 import {
   CATEGORIES,
-  PRODUCT_TYPES,
   type Category,
-  type ProductType,
   type Product,
 } from "@/types/product";
-import { archiveProduct, deleteProduct, unarchiveProduct, useProducts } from "@/store/productStore";
+import {
+  archiveProduct,
+  deleteProduct,
+  unarchiveProduct,
+  useProducts,
+  useProductTypes,
+} from "@/store/productStore";
 import { CategoryBadge } from "./CategoryBadge";
 import { DeleteConfirmDialog } from "./DeleteConfirmDialog";
 import { ArchiveConfirmDialog } from "./ArchiveConfirmDialog";
@@ -33,6 +37,7 @@ export function ProductTable({
   initialBrand?: string;
 }) {
   const products = useProducts();
+  const productTypes = useProductTypes();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>(initialCategory ?? "all");
   const [type, setType] = useState<string>("all");
@@ -141,7 +146,7 @@ export function ProductTable({
           <SelectTrigger><SelectValue placeholder="Type" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Tous les types</SelectItem>
-            {PRODUCT_TYPES.map((t) => (
+            {productTypes.map((t) => (
               <SelectItem key={t} value={t}>{t}</SelectItem>
             ))}
           </SelectContent>

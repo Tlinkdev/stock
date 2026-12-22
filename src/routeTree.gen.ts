@@ -18,6 +18,7 @@ import { Route as EmergencyPacksRouteImport } from './routes/emergency-packs'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as LoadingRouteImport } from './routes/loading'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ProductTypesRouteImport } from './routes/product-types'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -72,6 +73,11 @@ const LoadingRoute = LoadingRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductTypesRoute = ProductTypesRouteImport.update({
+  id: '/product-types',
+  path: '/product-types',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsRoute = ProductsRouteImport.update({
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/history': typeof HistoryRoute
   '/loading': typeof LoadingRoute
   '/login': typeof LoginRoute
+  '/product-types': typeof ProductTypesRoute
   '/products': typeof ProductsRouteWithChildren
   '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
   '/history': typeof HistoryRoute
   '/loading': typeof LoadingRoute
   '/login': typeof LoginRoute
+  '/product-types': typeof ProductTypesRoute
   '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
   '/sim-cards': typeof SimCardsRoute
@@ -176,6 +184,7 @@ export interface FileRoutesById {
   '/history': typeof HistoryRoute
   '/loading': typeof LoadingRoute
   '/login': typeof LoginRoute
+  '/product-types': typeof ProductTypesRoute
   '/products': typeof ProductsRouteWithChildren
   '/register': typeof RegisterRoute
   '/settings': typeof SettingsRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/loading'
     | '/login'
+    | '/product-types'
     | '/products'
     | '/register'
     | '/settings'
@@ -220,6 +230,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/loading'
     | '/login'
+    | '/product-types'
     | '/register'
     | '/settings'
     | '/sim-cards'
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/loading'
     | '/login'
+    | '/product-types'
     | '/products'
     | '/register'
     | '/settings'
@@ -261,6 +273,7 @@ export interface RootRouteChildren {
   HistoryRoute: typeof HistoryRoute
   LoadingRoute: typeof LoadingRoute
   LoginRoute: typeof LoginRoute
+  ProductTypesRoute: typeof ProductTypesRoute
   ProductsRoute: typeof ProductsRouteWithChildren
   RegisterRoute: typeof RegisterRoute
   SettingsRoute: typeof SettingsRoute
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product-types': {
+      id: '/product-types'
+      path: '/product-types'
+      fullPath: '/product-types'
+      preLoaderRoute: typeof ProductTypesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products': {
@@ -456,6 +476,7 @@ const rootRouteChildren: RootRouteChildren = {
   HistoryRoute: HistoryRoute,
   LoadingRoute: LoadingRoute,
   LoginRoute: LoginRoute,
+  ProductTypesRoute: ProductTypesRoute,
   ProductsRoute: ProductsRouteWithChildren,
   RegisterRoute: RegisterRoute,
   SettingsRoute: SettingsRoute,

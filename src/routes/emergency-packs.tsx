@@ -26,6 +26,8 @@ import { EmergencyPackForm } from "@/components/emergency-packs/EmergencyPackFor
 import { DistributeDialog } from "@/components/emergency-packs/DistributeDialog";
 import { DeleteConfirmDialog } from "@/components/emergency-packs/DeleteConfirmDialog";
 import type { EmergencyPack } from "@/types/emergencyPack";
+import { PACK_ITEM_TYPES } from "@/types/product";
+import { useProductTypes } from "@/store/productStore";
 
 export const Route = createFileRoute("/emergency-packs")({
   head: () => ({
@@ -41,6 +43,7 @@ export const Route = createFileRoute("/emergency-packs")({
 function EmergencyPacksPage() {
   const packsLoaded = useEmergencyPacksLoaded();
   const packs = useEmergencyPacks();
+  const productTypes = useProductTypes(PACK_ITEM_TYPES);
   const [formOpen, setFormOpen] = useState(false);
   const [editingPack, setEditingPack] = useState<EmergencyPack | undefined>(undefined);
   const [assignOpen, setAssignOpen] = useState(false);
@@ -375,7 +378,7 @@ function EmergencyPacksPage() {
                   <SelectValue placeholder="Type de produit" />
                 </SelectTrigger>
                 <SelectContent>
-                  {["SIM/4G", "DECT", "Poste fixe", "Switch", "Cordon", "Routeur fibre", "Mikrotik 4G", "Accessoire", "Autre"].map((t) => (
+                  {productTypes.map((t) => (
                     <SelectItem key={t} value={t}>{t}</SelectItem>
                   ))}
                 </SelectContent>

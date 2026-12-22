@@ -1,5 +1,6 @@
-import { useSyncExternalStore } from "react";
-import type { Product } from "@/types/product";
+import { useMemo, useSyncExternalStore } from "react";
+import { PRODUCT_TYPES, type Product } from "@/types/product";
+import { listProductTypes } from "@/lib/product-types";
 import {
   listProducts as fetchProductsFromApi,
   createProduct as createProductApi,
@@ -60,6 +61,12 @@ if (typeof window !== "undefined") {
 
 export function useProducts(): Product[] {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+}
+
+/** Types de base + types personnalisés déjà utilisés par des produits. */
+export function useProductTypes(baseTypes: readonly string[] = PRODUCT_TYPES): string[] {
+  const all = useProducts();
+  return useMemo(() => listProductTypes(all, baseTypes), [all, baseTypes]);
 }
 
 export function useProductsLoaded(): boolean {

@@ -2,8 +2,15 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { CATEGORIES, PRODUCT_TYPES, type Product } from "@/types/product";
-import { addProduct, updateProduct, type ProductInput } from "@/store/productStore";
+import { Plus } from "lucide-react";
+import { CATEGORIES, type Product } from "@/types/product";
+import { PRODUCT_TYPE_MAX_LENGTH, resolveProductType } from "@/lib/product-types";
+import {
+  addProduct,
+  updateProduct,
+  useProductTypes,
+  type ProductInput,
+} from "@/store/productStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,7 +25,11 @@ import {
 
 const schema = z.object({
   name: z.string().trim().min(1, "Le nom du produit est obligatoire").max(120),
-  productType: z.enum(PRODUCT_TYPES, { message: "Le type de produit est obligatoire" }),
+  productType: z
+    .string()
+    .trim()
+    .min(1, "Le type de produit est obligatoire")
+    .max(PRODUCT_TYPE_MAX_LENGTH, `${PRODUCT_TYPE_MAX_LENGTH} caractères maximum`),
   serialNumber: z.string().trim().min(1, "Le numéro de série est obligatoire").max(80),
   brand: z.string().trim().min(1, "La marque est obligatoire").max(80),
   category: z.enum(CATEGORIES, { message: "La catégorie de stock est obligatoire" }),
@@ -33,6 +44,14 @@ export function ProductForm({ product }: { product?: Product }) {
 
   const [name, setName] = useState(product?.name ?? "");
   const [productType, setProductType] = useState<string>(product?.productType ?? "");
+  const [newType, setNewType] = useState("");
+  const [creatingType, setCreatingType] = useState(false);
+  const knownTypes = useProductTypes();
+  // Le type du produit édité reste sélectionnable même si la liste n'est pas encore chargée.
+  const productTypes =
+    product && !knownTypes.includes(product.productType)
+      ? [...knownTypes, product.productType]
+      : knownTypes;
   const [serialNumber, setSerialNumber] = useState(product?.serialNumber ?? "");
   const [brand, setBrand] = useState(product?.brand ?? "");
   const [category, setCategory] = useState<string>(product?.category ?? "");
@@ -44,7 +63,7 @@ export function ProductForm({ product }: { product?: Product }) {
     e.preventDefault();
     const parsed = schema.safeParse({
       name,
-      productType,
+      productType: creatingType ? resolveProductType(newType, productTypes) : productType,
       serialNumber,
       brand,
       category,
@@ -92,16 +111,38 @@ export function ProductForm({ product }: { product?: Product }) {
         </Field>
 
         <Field label="Type de produit" error={errors.productType} required>
-          <Select value={productType} onValueChange={setProductType}>
-            <SelectTrigger>
-              <SelectValue placeholder="Sélectionner un type" />
-            </SelectTrigger>
-            <SelectContent>
-              {PRODUCT_TYPES.map((t) => (
-                <SelectItem key={t} value={t}>{t}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          {creatingType ? (
+            <div className="flex gap-2">
+              <Input
+                autoFocus
+                value={newType}
+                onChange={(e) => setNewType(e.target.value)}
+                maxLength={PRODUCT_TYPE_MAX_LENGTH}
+                placeholder="ex. Caméra IP"
+                aria-label="Nom du nouveau type"
+              />
+              <Button type="button" variant="outline" onClick={() => setCreatingType(false)}>
+                Choisir dans la liste
+              </Button>
+            </div>
+          ) : (
+            <div className="flex gap-2">
+              <Select value={productType} onValueChange={setProductType}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Sélectionner un type" />
+                </SelectTrigger>
+                <SelectContent>
+                  {productTypes.map((t) => (
+                    <SelectItem key={t} value={t}>{t}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Button type="button" variant="outline" onClick={() => setCreatingType(true)}>
+                <Plus className="h-4 w-4" />
+                Nouveau type
+              </Button>
+            </div>
+          )}
         </Field>
 
         <Field label="Numéro de série" error={errors.serialNumber} required>
