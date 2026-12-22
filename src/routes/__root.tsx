@@ -21,13 +21,16 @@ function NotFoundComponent() {
   return <NotFoundPage />;
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error("ROOT ERROR:", error);
   const router = useRouter();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
     // Log to server too for debugging
-    fetch("/__error_log?msg=" + encodeURIComponent(error.message)).catch(() => {});
+    fetch(
+      "/__error_log?msg=" +
+        encodeURIComponent(error instanceof Error ? error.message : String(error)),
+    ).catch(() => {});
   }, [error]);
 
   return (

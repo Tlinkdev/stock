@@ -6,7 +6,17 @@ export const PRODUCT_TYPES = [
   "Switch",
 ] as const;
 
-export type ProductType = (typeof PRODUCT_TYPES)[number];
+/** Types proposés pour les articles des packs de secours. */
+export const PACK_ITEM_TYPES = [
+  ...PRODUCT_TYPES,
+  "SIM/4G",
+  "Cordon",
+  "Accessoire",
+  "Autre",
+] as const;
+
+/** Texte libre : les utilisateurs peuvent créer d'autres types que ceux de base. */
+export type ProductType = string;
 
 export const CATEGORIES = [
   "SEWAN",

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
+  type LucideIcon,
   Package,
   PhoneCall,
   Radio,
@@ -22,8 +23,8 @@ import {
   YAxis,
   CartesianGrid,
 } from "recharts";
-import { useProducts } from "@/store/productStore";
-import { CATEGORIES, PRODUCT_TYPES } from "@/types/product";
+import { useProducts, useProductTypes } from "@/store/productStore";
+import { CATEGORIES } from "@/types/product";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { CategoryBadge } from "@/components/products/CategoryBadge";
 import { Button } from "@/components/ui/button";
@@ -38,32 +39,33 @@ export const Route = createFileRoute("/")({
   component: Dashboard,
 });
 
-const typeIcons = {
+const typeIcons: Record<string, LucideIcon> = {
   "Poste fixe": PhoneCall,
   DECT: Radio,
   "Mikrotik 4G": Wifi,
   "Routeur fibre": Router,
   Switch: Network,
-} as const;
+};
 
 function Dashboard() {
   const products = useProducts();
+  const productTypes = useProductTypes();
 
   const stats = useMemo(() => {
     const byCategory = Object.fromEntries(
       CATEGORIES.map((c) => [c, products.filter((p) => p.category === c).length])
     ) as Record<(typeof CATEGORIES)[number], number>;
     const byType = Object.fromEntries(
-      PRODUCT_TYPES.map((t) => [t, products.filter((p) => p.productType === t).length])
-    ) as Record<(typeof PRODUCT_TYPES)[number], number>;
+      productTypes.map((t) => [t, products.filter((p) => p.productType === t).length])
+    ) as Record<string, number>;
     const recent = [...products]
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       .slice(0, 5);
     return { byCategory, byType, recent };
-  }, [products]);
+  }, [products, productTypes]);
 
   const categoryData = CATEGORIES.map((c) => ({ name: c, value: stats.byCategory[c] }));
-  const typeData = PRODUCT_TYPES.map((t) => ({ name: t, count: stats.byType[t] }));
+  const typeData = productTypes.map((t) => ({ name: t, count: stats.byType[t] }));
   const pieColors = ["#0070C0", "#00B050", "#60A5FA", "#86CFA0"];
 
   return (
@@ -111,12 +113,12 @@ function Dashboard() {
       <section>
         <h2 className="text-sm font-semibold text-foreground/80 mb-3">Par type de produit</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {PRODUCT_TYPES.map((t) => (
+          {productTypes.map((t) => (
             <StatCard
               key={t}
               label={t}
               value={stats.byType[t]}
-              icon={typeIcons[t]}
+              icon={typeIcons[t] ?? Package}
               accent="blue"
               hint="produits"
             />

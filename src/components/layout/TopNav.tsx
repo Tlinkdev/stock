@@ -1,6 +1,6 @@
 import { Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import { LayoutDashboard, Package, Layers, Settings, Menu, X, CreditCard, Backpack, Tags, User, History, LogOut } from "lucide-react";
+import { LayoutDashboard, Package, Layers, Settings, Menu, X, CreditCard, Backpack, Tags, Shapes, User, History, LogOut } from "lucide-react";
 import { Brand } from "./Brand";
 import { cn } from "@/lib/utils";
 import { useSession, logout } from "@/store/authStore";
@@ -16,6 +16,7 @@ const links = [
   { to: "/", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
   { to: "/products", label: "Produits", icon: Package, exact: false },
   { to: "/categories", label: "Catégories de stock", icon: Layers, exact: true },
+  { to: "/product-types", label: "Types", icon: Shapes, exact: true },
   { to: "/brands", label: "Marques", icon: Tags, exact: true },
   { to: "/sim-cards", label: "Cartes SIM", icon: CreditCard, exact: true },
   { to: "/emergency-packs", label: "Packs de Secours", icon: Backpack, exact: true },
@@ -44,7 +45,7 @@ export function TopNav() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Brand />
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-0.5">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -101,7 +102,7 @@ export function TopNav() {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label="Ouvrir/fermer le menu"
-            className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-foreground"
+            className="xl:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-foreground"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -109,7 +110,7 @@ export function TopNav() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border bg-card">
+        <div className="xl:hidden border-t border-border bg-card">
           <nav className="mx-auto max-w-7xl px-4 py-2 sm:px-6 flex flex-col">
             {links.map((l) => (
               <Link

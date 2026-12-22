@@ -21,19 +21,8 @@ import {
 } from "@/components/ui/select";
 import { addEmergencyPack, editEmergencyPack } from "@/store/emergencyPackStore";
 import type { EmergencyPack } from "@/types/emergencyPack";
-import { useProducts } from "@/store/productStore";
-
-const PRODUCT_TYPES = [
-  "Poste fixe",
-  "DECT",
-  "Mikrotik 4G",
-  "Routeur fibre",
-  "Switch",
-  "SIM/4G",
-  "Cordon",
-  "Accessoire",
-  "Autre",
-] as const;
+import { useProducts, useProductTypes } from "@/store/productStore";
+import { PACK_ITEM_TYPES } from "@/types/product";
 
 interface PackItemEntry {
   key: string;
@@ -51,6 +40,7 @@ interface Props {
 
 export function EmergencyPackForm({ open, onClose, pack }: Props) {
   const products = useProducts();
+  const productTypes = useProductTypes(PACK_ITEM_TYPES);
   const [email, setEmail] = useState(pack?.salespersonEmail ?? "");
   const [name, setName] = useState(pack?.salespersonName ?? "");
   const [totalPacks, setTotalPacks] = useState(String(pack?.totalPacks ?? 1));
@@ -270,7 +260,7 @@ export function EmergencyPackForm({ open, onClose, pack }: Props) {
                           <SelectValue placeholder="Type" />
                         </SelectTrigger>
                         <SelectContent>
-                          {PRODUCT_TYPES.map((t) => (
+                          {productTypes.map((t) => (
                             <SelectItem key={t} value={t} className="text-xs">
                               {t}
                             </SelectItem>
